@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060913"/>
+      <stop offset="100%" stop-color="#0d152a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <text x="56" y="64" fill="#f8fafc" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="700">WebPulse (SNH-WD-04) — Closed-Loop Predictive Architecture</text>
+  <text x="56" y="92" fill="#22d3ee" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Anticipate. Adapt. Continue. — 15-Second Degradation Forecast &amp; Proactive Offline-First Control</text>
+  <rect x="56" y="108" width="1168" height="3" fill="url(#accent)"/>
+
+  <!-- Column 1: Telemetry -->
+  <rect x="56" y="145" width="250" height="250" rx="14" fill="#0b1122" stroke="#3b82f6" stroke-width="2"/>
+  <text x="78" y="182" fill="#60a5fa" font-family="Inter, sans-serif" font-size="16" font-weight="700">1. TELEMETRY LAYER</text>
+  <text x="78" y="216" fill="#e2e8f0" font-family="monospace" font-size="13">• navigator.onLine</text>
+  <text x="78" y="242" fill="#e2e8f0" font-family="monospace" font-size="13">• Network Info API</text>
+  <text x="78" y="268" fill="#e2e8f0" font-family="monospace" font-size="13">• GET /api/probe (RTT)</text>
+  <text x="78" y="294" fill="#e2e8f0" font-family="monospace" font-size="13">• GET /api/payload-probe</text>
+  <text x="78" y="320" fill="#e2e8f0" font-family="monospace" font-size="13">• POST /api/upload-probe</text>
+  <text x="78" y="346" fill="#c4b5fd" font-family="monospace" font-size="13">• Sim Lab Override (A–D)</text>
+  <text x="78" y="376" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Measured vs. Simulated Tagged</text>
+
+  <line x1="306" y1="270" x2="354" y2="270" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Column 2: Prediction Engine -->
+  <rect x="362" y="145" width="265" height="250" rx="14" fill="#0b1122" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="384" y="182" fill="#c4b5fd" font-family="Inter, sans-serif" font-size="16" font-weight="700">2. AI PREDICTION ENGINE</text>
+  <text x="384" y="216" fill="#e2e8f0" font-family="monospace" font-size="13">• 24-Sample Rolling Window</text>
+  <text x="384" y="242" fill="#e2e8f0" font-family="monospace" font-size="13">• Linear Regression Slope</text>
+  <text x="384" y="268" fill="#e2e8f0" font-family="monospace" font-size="13">• Fast/Slow EWMA Momentum</text>
+  <text x="384" y="294" fill="#e2e8f0" font-family="monospace" font-size="13">• Hysteresis Anti-Flap</text>
+  <text x="384" y="320" fill="#22d3ee" font-family="monospace" font-size="13">• Health Score (0–100)</text>
+  <text x="384" y="346" fill="#fbbf24" font-family="monospace" font-size="13">• 15s Breach Forecast</text>
+  <text x="384" y="376" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Confidence Score + Explainability</text>
+
+  <line x1="627" y1="270" x2="675" y2="270" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Column 3: Proactive Adaptation -->
+  <rect x="683" y="145" width="265" height="250" rx="14" fill="#0b1122" stroke="#06b6d4" stroke-width="2"/>
+  <text x="705" y="182" fill="#22d3ee" font-family="Inter, sans-serif" font-size="16" font-weight="700">3. ADAPTATION ENGINE</text>
+  <text x="705" y="216" fill="#e2e8f0" font-family="monospace" font-size="13">• Prefetch Critical Bundle</text>
+  <text x="705" y="242" fill="#e2e8f0" font-family="monospace" font-size="13">• 5-Tier Media Quality</text>
+  <text x="705" y="268" fill="#e2e8f0" font-family="monospace" font-size="13">• Full / Compact / Delta</text>
+  <text x="705" y="294" fill="#e2e8f0" font-family="monospace" font-size="13">• Dynamic Sync Frequency</text>
+  <text x="705" y="320" fill="#e2e8f0" font-family="monospace" font-size="13">• Queue Non-Critical APIs</text>
+  <text x="705" y="346" fill="#e2e8f0" font-family="monospace" font-size="13">• Cloud → Hybrid → Edge</text>
+  <text x="705" y="376" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Resource Priority Manager</text>
+
+  <line x1="948" y1="270" x2="996" y2="270" stroke="#22d3ee" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Column 4: Offline-First & Edge -->
+  <rect x="1004" y="145" width="220" height="250" rx="14" fill="#0b1122" stroke="#10b981" stroke-width="2"/>
+  <text x="1024" y="182" fill="#34d399" font-family="Inter, sans-serif" font-size="16" font-weight="700">4. RESILIENT RUNTIME</text>
+  <text x="1024" y="216" fill="#e2e8f0" font-family="monospace" font-size="13">• PWA + Service Worker</text>
+  <text x="1024" y="242" fill="#e2e8f0" font-family="monospace" font-size="13">• Cache API Fallbacks</text>
+  <text x="1024" y="268" fill="#e2e8f0" font-family="monospace" font-size="13">• IndexedDB (6 Stores)</text>
+  <text x="1024" y="294" fill="#e2e8f0" font-family="monospace" font-size="13">• Edge Web Worker</text>
+  <text x="1024" y="320" fill="#e2e8f0" font-family="monospace" font-size="13">• Idempotent Replay</text>
+  <text x="1024" y="346" fill="#e2e8f0" font-family="monospace" font-size="13">• Storage Quota Monitor</text>
+  <text x="1024" y="376" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">Zero-Drop Reconnection</text>
+
+  <!-- Bottom Backend & Benchmarking Layer -->
+  <rect x="56" y="445" width="570" height="215" rx="14" fill="#0b1122" stroke="#3b82f6" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="80" y="482" fill="#60a5fa" font-family="Inter, sans-serif" font-size="16" font-weight="700">EXPRESS + TYPESCRIPT ADAPTIVE BACKEND (:4000)</text>
+  <text x="80" y="516" fill="#cbd5e1" font-family="monospace" font-size="13">• /api/probe, /api/payload-probe, /api/upload-probe (Real RTT &amp; Throughput)</text>
+  <text x="80" y="544" fill="#cbd5e1" font-family="monospace" font-size="13">• /api/feed?mode=full|compact|delta + Conditional GZIP Compression</text>
+  <text x="80" y="572" fill="#cbd5e1" font-family="monospace" font-size="13">• /api/media/:id?quality=ultra|high|medium|low|placeholder (Dynamic SVG)</text>
+  <text x="80" y="600" fill="#cbd5e1" font-family="monospace" font-size="13">• /api/workspace/mutate (Idempotency Key Deduplication) &amp; /api/compute/analyze</text>
+  <text x="80" y="628" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Serves unified SPA + API in production with zero external DB dependency.</text>
+
+  <rect x="654" y="445" width="570" height="215" rx="14" fill="#0b1122" stroke="#06b6d4" stroke-opacity="0.7" stroke-width="1.5"/>
+  <text x="678" y="482" fill="#22d3ee" font-family="Inter, sans-serif" font-size="16" font-weight="700">SIMULATION LAB &amp; BENCHMARKING HARNESS</text>
+  <text x="678" y="516" fill="#cbd5e1" font-family="monospace" font-size="13">• Scenarios: A (Stable) → B (Degrading) → C (Offline) → D (Recovery)</text>
+  <text x="678" y="544" fill="#cbd5e1" font-family="monospace" font-size="13">• Guided 5-Step Hackathon Demo Mode with Live Captions</text>
+  <text x="678" y="572" fill="#cbd5e1" font-family="monospace" font-size="13">• Reactive App vs. WebPulse Deterministic 9-Step Benchmark</text>
+  <text x="678" y="600" fill="#cbd5e1" font-family="monospace" font-size="13">• Measures: Failed Requests, Bytes, Cache Hits, Usable Time, Recovery Time</text>
+  <text x="678" y="628" fill="#94a3b8" font-family="Inter, sans-serif" font-size="12">Exportable JSON / CSV Reports &amp; Complete Decision Audit Trail.</text>
+
+  <line x1="340" y1="395" x2="340" y2="445" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1114" y1="395" x2="1114" y2="445" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

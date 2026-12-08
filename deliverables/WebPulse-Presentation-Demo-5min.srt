@@ -1,0 +1,179 @@
+1
+00:00:00,000 --> 00:00:07,318
+Hello everyone. I am Nikilesh, a final year student from the ECE branch at MVJ College of Engineering.
+
+2
+00:00:07,568 --> 00:00:14,771
+Today I am presenting WebPulse, project SNH-WD-04, a predictive network-aware web application.
+
+3
+00:00:15,021 --> 00:00:20,030
+Most web applications treat connectivity as binary: either online or broken.
+
+4
+00:00:20,280 --> 00:00:26,263
+When links degrade in tunnels or congested cellular zones, reactive apps stall and lose user edits.
+
+5
+00:00:26,513 --> 00:00:31,652
+WebPulse forecasts degradation 15 seconds ahead and adapts before requests drop.
+
+6
+00:00:32,252 --> 00:00:36,188
+How does WebPulse predict degradation without black-box guesswork?
+
+7
+00:00:36,438 --> 00:00:43,471
+It measures RTT, jitter, download and upload throughput, probe failures, and the Network Information API.
+
+8
+00:00:43,721 --> 00:00:51,369
+Our prediction engine computes 24-sample linear regression slopes, R-squared consistency, and EWMA momentum.
+
+9
+00:00:51,619 --> 00:00:57,248
+It also applies 2-probe recovery hysteresis so transient jitter never triggers policy flapping.
+
+10
+00:00:57,848 --> 00:01:03,473
+When degradation is predicted within 15 seconds, seven systems coordinate automatically.
+
+11
+00:01:03,723 --> 00:01:10,621
+WebPulse prefetches essential bundles, steps down media quality, and compresses feeds into delta payloads.
+
+12
+00:01:10,871 --> 00:01:16,446
+Non-critical writes queue in IndexedDB, while analytics shift into a local browser Web Worker.
+
+13
+00:01:16,696 --> 00:01:20,280
+Now let us switch from slides to the live running application.
+
+14
+00:01:20,880 --> 00:01:24,714
+Here is the live WebPulse Overview running with our Express backend.
+
+15
+00:01:24,964 --> 00:01:30,997
+At the top left, the Network Health Score displays 0 to 100 alongside prediction confidence.
+
+16
+00:01:31,247 --> 00:01:37,655
+Next to it, actual browser measurements from HTTP probes are shown separately from any simulation.
+
+17
+00:01:37,905 --> 00:01:44,468
+Below, real-time charts track Network Stability, RTT, jitter, and both download and upload speeds.
+
+18
+00:01:45,068 --> 00:01:50,447
+Let us open the Simulation Lab, which provides four core scenarios: A through D.
+
+19
+00:01:50,697 --> 00:01:57,010
+First, Scenario A keeps a stable 22 megabit link with healthy latency and cloud computation.
+
+20
+00:01:57,260 --> 00:02:05,183
+Now we trigger Scenario B: a degrading connection with 320 millisecond latency and 420 kilobit throughput.
+
+21
+00:02:05,433 --> 00:02:12,041
+Returning to Overview, WebPulse fires the alert: Connectivity degradation likely within 15 seconds.
+
+22
+00:02:12,641 --> 00:02:19,639
+Beyond presets, engineers can inject custom latency, download caps, jitter, and packet loss via sliders.
+
+23
+00:02:19,889 --> 00:02:25,999
+We can also run a continuous 24-second degradation ramp to watch prediction slopes react dynamically.
+
+24
+00:02:26,249 --> 00:02:32,162
+Notice how the dashboard updates health score, trend direction, and adaptation policy in real time.
+
+25
+00:02:32,762 --> 00:02:38,880
+In Adaptation and Priority, the Resource Priority Manager controls what gets prefetched or deferred.
+
+26
+00:02:39,130 --> 00:02:45,128
+Critical workspace state and low-res fallback maps stay prefetched, while 4K streams are deferred.
+
+27
+00:02:45,378 --> 00:02:51,658
+On the right, the Adaptation Decision Log records the exact trigger, rationale, and policy changes.
+
+28
+00:02:52,258 --> 00:02:56,852
+Let us verify real bandwidth-aware media delivery and computation offloading.
+
+29
+00:02:57,102 --> 00:03:03,120
+Loading the Topology Heatmap in Medium mode transfers roughly 17 kilobytes from the Express server.
+
+30
+00:03:03,370 --> 00:03:10,198
+Compare that with Ultra 4K mode at 141 kilobytes — over eight times heavier on congested links.
+
+31
+00:03:10,448 --> 00:03:16,316
+Running Edge Worker compute executes anomaly scoring locally with zero network wait and zero wire bytes.
+
+32
+00:03:16,916 --> 00:03:20,820
+Now let us trigger Scenario C: a complete network outage.
+
+33
+00:03:21,070 --> 00:03:27,630
+While offline, WebPulse switches to offline-only caching and serves previously cached media from IndexedDB.
+
+34
+00:03:27,880 --> 00:03:34,328
+When a user dispatches an Outage Rescue Node mutation, it is stored safely in the IndexedDB priority queue.
+
+35
+00:03:34,578 --> 00:03:40,206
+Browser storage quota and Service Worker cache metrics remain visible in the Offline Storage explorer.
+
+36
+00:03:40,806 --> 00:03:43,895
+Now we trigger Scenario D: Recovery.
+
+37
+00:03:44,145 --> 00:03:50,583
+WebPulse detects reconnection, validates link stability, and automatically replays the queued mutation.
+
+38
+00:03:50,833 --> 00:03:56,071
+In Event Logs, the Prediction Timeline and audit trail confirm zero duplicate writes.
+
+39
+00:03:56,671 --> 00:04:00,790
+Next is our Reactive Application versus WebPulse Benchmark Report.
+
+40
+00:04:01,040 --> 00:04:06,724
+We execute both modes against the exact same deterministic 9-step degradation and outage profile.
+
+41
+00:04:06,974 --> 00:04:14,254
+Look at the measured results: failed requests drop from 3 to 0, saving over 86 percent of transferred data.
+
+42
+00:04:14,504 --> 00:04:20,938
+Cache hit rate climbs, time to usable content drops sharply, and queued writes recover automatically.
+
+43
+00:04:21,538 --> 00:04:26,757
+Finally, our Architecture view maps the closed-loop pipeline to the evaluation rubric.
+
+44
+00:04:27,007 --> 00:04:34,979
+Built purely on standard browser APIs, React, TypeScript, Express, Service Workers, and IndexedDB.
+
+45
+00:04:35,229 --> 00:04:41,128
+I am Nikilesh from ECE, MVJ College of Engineering. Thank you for watching.

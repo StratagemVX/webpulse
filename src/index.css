@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --wp-deep: #0f0f10;
+    --wp-bg: #141415;
+    --wp-card: #19191b;
+    --wp-raised: #232325;
+    --wp-border: rgba(237, 237, 237, 0.08);
+    --wp-text-primary: #ededed;
+    --wp-text-secondary: #a1a1a6;
+    --wp-text-muted: #85858b;
+    --wp-accent: #2dd4bf;
+  }
+
+  body {
+    background-color: #141415;
+    color: #ededed;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141415;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 237, 237, 0.16);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(237, 237, 237, 0.28);
+}
+
+.wp-card {
+  background-color: #19191b;
+  border: 1px solid rgba(237, 237, 237, 0.08);
+}
+
+.wp-surface-raised {
+  background-color: #232325;
+  border: 1px solid rgba(237, 237, 237, 0.08);
+}
